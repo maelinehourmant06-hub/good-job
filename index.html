@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -19,7 +18,7 @@
             overflow: hidden;
             font-family: Arial, sans-serif;
             background: linear-gradient(to right, #a9dbee, #02a0df);
-            color: rgb(255, 255, 255);
+            color: white;
             text-align: center;
         }
 
@@ -34,11 +33,6 @@
             max-width: 700px;
         }
 
-        .emoji {
-            font-size: 5rem;
-            margin-bottom: 20px;
-        }
-
         button {
             margin-top: 30px;
             padding: 15px 30px;
@@ -49,6 +43,7 @@
             background: white;
             color: #4f61ff;
             transition: 0.3s;
+            min-height: 44px;
         }
 
         button:hover {
@@ -56,46 +51,81 @@
         }
 
         @keyframes zoom {
-            from {
-                transform: scale(1);
-            }
-            to {
-                transform: scale(1.08);
-            }
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
         }
+
         #bg-video {
             position: fixed;
-            right: 0;
-            bottom: 0;
-            min-width: 100%;
-            min-height: 100%;
-            z-index: -1;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
+            z-index: -1;
         }
+
         .content {
             background: rgba(0, 0, 0, 0.4);
             padding: 30px;
             border-radius: 20px;
+            max-width: 90%;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* 📱 VERSION MOBILE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            p {
+                font-size: 1.2rem;
+                padding: 0 10px;
+            }
+
+            button {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+
+            .content {
+                padding: 20px;
+                margin: 15px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <video autoplay muted loop id="bg-video">
+
+    <!-- 🎥 Vidéo de fond -->
+    <video autoplay muted loop playsinline id="bg-video">
         <source src="fond1.mp4" type="video/mp4">
     </video>
-    <div class="content">
 
-    <h1>FÉLICITATIONS !</h1>
-   
-    <p>
-        Bravo pour ton concours !<br>
-        Tu fais maintenant partie de l'équipage de l'éducation nationale...
-    </p>
+    <div class="content">
+        <h1>FÉLICITATIONS !</h1>
+        <p>
+            Bravo pour ton concours !<br>
+            Tu fais maintenant partie de l'équipage de l'éducation nationale...
+        </p>
     </div>
+
     <button onclick="lancerConfettis()">
         Relancer les confettis 🎊
     </button>
-    <audio src="rick.mp3" autoplay></audio>
+
+    <!-- 🎵 AUDIO (corrigé) -->
+    <audio id="audio" src="rick.mp3" loop></audio>
+
+    <button onclick="playAudio()">
+        Lancer le son 🎵
+    </button>
+
     <script>
         function lancerConfettis() {
             confetti({
@@ -105,12 +135,16 @@
             });
         }
 
-        // Lance automatiquement au chargement
+        function playAudio() {
+            document.getElementById("audio").play();
+        }
+
+        // 🎉 lancement automatique
         lancerConfettis();
 
-        // Confettis continus pendant quelques secondes
-        let duration = 5 * 1000;
-        let animationEnd = Date.now() + duration;
+        // 💥 confettis continus
+        let duration = 5000;
+        let end = Date.now() + duration;
 
         (function frame() {
             confetti({
@@ -127,7 +161,7 @@
                 origin: { x: 1 }
             });
 
-            if (Date.now() < animationEnd) {
+            if (Date.now() < end) {
                 requestAnimationFrame(frame);
             }
         })();
@@ -135,4 +169,5 @@
 
 </body>
 </html>
+
 
